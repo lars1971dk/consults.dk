@@ -18,7 +18,7 @@ const pages = [
 const sitemap = read('sitemap.xml');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert.equal(locations.length,16,'Sitemap must contain 16 URLs');
-assert.equal(new Set(locations).size,14,'Sitemap URLs must be unique');
+assert.equal(new Set(locations).size,16,'Sitemap URLs must be unique');
 const expectedUrl = path=>'https://consults.dk/'+path.replace(/index\.html$/,'');
 for(const path of pages){
  const html=read(path),url=expectedUrl(path);
