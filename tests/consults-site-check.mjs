@@ -14,12 +14,14 @@ const pages = [
  'viden/forbered-plc-opgave/index.html','en/insights/prepare-plc-project/index.html',
  'viden/wincc-alarmer/index.html','en/insights/wincc-alarm-review/index.html',
  'viden/beckhoff-twincat-softwareaendringer/index.html','en/insights/beckhoff-twincat-software-changes/index.html',
- 'pharma-medico-automation/index.html','en/pharma-medical-automation/index.html'
+ 'pharma-medico-automation/index.html','en/pharma-medical-automation/index.html',
+ 'viden/plc-aendringsstyring-gmp/index.html','en/insights/plc-change-control-gmp/index.html',
+ 'viden/validering-plc-hmi-urs-fs-iq-oq/index.html','en/insights/plc-hmi-validation-documents/index.html'
 ];
 const sitemap = read('sitemap.xml');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-assert.equal(locations.length,18,'Sitemap must contain 18 URLs');
-assert.equal(new Set(locations).size,18,'Sitemap URLs must be unique');
+assert.equal(locations.length,22,'Sitemap must contain 22 URLs');
+assert.equal(new Set(locations).size,22,'Sitemap URLs must be unique');
 const expectedUrl = path=>'https://consults.dk/'+path.replace(/index\.html$/,'');
 for(const path of pages){
  const html=read(path),url=expectedUrl(path);
@@ -31,7 +33,7 @@ for(const path of pages){
  assert(!html.includes('assets/logo.png'),path+' obsolete glowing PNG reference');
  assert(locations.includes(url),path+' must appear in sitemap');
 }
-const pixelSlug = {'index.html':'da-forside','en/index.html':'en-home','plc-programmering/index.html':'da-plc-programmering','en/plc-programming/index.html':'en-plc-programming','hmi-scada/index.html':'da-hmi-scada','en/hmi-scada/index.html':'en-hmi-scada','plc-fejlfinding/index.html':'da-plc-fejlfinding','en/plc-troubleshooting/index.html':'en-plc-troubleshooting','viden/index.html':'da-viden','en/insights/index.html':'en-insights','viden/forbered-plc-opgave/index.html':'da-forbered-plc-opgave','en/insights/prepare-plc-project/index.html':'en-prepare-plc-project','viden/wincc-alarmer/index.html':'da-wincc-alarmer','en/insights/wincc-alarm-review/index.html':'en-wincc-alarm-review','viden/beckhoff-twincat-softwareaendringer/index.html':'da-beckhoff-twincat','en/insights/beckhoff-twincat-software-changes/index.html':'en-beckhoff-twincat','pharma-medico-automation/index.html':'da-pharma-medico','en/pharma-medical-automation/index.html':'en-pharma-medical'};
+const pixelSlug = {'index.html':'da-forside','en/index.html':'en-home','plc-programmering/index.html':'da-plc-programmering','en/plc-programming/index.html':'en-plc-programming','hmi-scada/index.html':'da-hmi-scada','en/hmi-scada/index.html':'en-hmi-scada','plc-fejlfinding/index.html':'da-plc-fejlfinding','en/plc-troubleshooting/index.html':'en-plc-troubleshooting','viden/index.html':'da-viden','en/insights/index.html':'en-insights','viden/forbered-plc-opgave/index.html':'da-forbered-plc-opgave','en/insights/prepare-plc-project/index.html':'en-prepare-plc-project','viden/wincc-alarmer/index.html':'da-wincc-alarmer','en/insights/wincc-alarm-review/index.html':'en-wincc-alarm-review','viden/beckhoff-twincat-softwareaendringer/index.html':'da-beckhoff-twincat','en/insights/beckhoff-twincat-software-changes/index.html':'en-beckhoff-twincat','pharma-medico-automation/index.html':'da-pharma-medico','en/pharma-medical-automation/index.html':'en-pharma-medical','viden/plc-aendringsstyring-gmp/index.html':'da-plc-aendringsstyring','en/insights/plc-change-control-gmp/index.html':'en-plc-change-control','viden/validering-plc-hmi-urs-fs-iq-oq/index.html':'da-validering-plc-hmi','en/insights/plc-hmi-validation-documents/index.html':'en-plc-hmi-validation'};
 for(const path of pages){
  const html=read(path);
  const pixels=[...html.matchAll(/https:\/\/consults-contact-service\.vercel\.app\/api\/view\?site=consults&amp;page=([a-z0-9-]+)/g)].map(m=>m[1]);

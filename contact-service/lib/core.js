@@ -8,6 +8,8 @@ export const URLS = {
   'da-viden':{path:'/viden/',lang:'da'},'da-forbered-plc-opgave':{path:'/viden/forbered-plc-opgave/',lang:'da'},
   'da-wincc-alarmer':{path:'/viden/wincc-alarmer/',lang:'da'},'da-beckhoff-twincat':{path:'/viden/beckhoff-twincat-softwareaendringer/',lang:'da'},
   'da-pharma-medico':{path:'/pharma-medico-automation/',lang:'da'},'en-pharma-medical':{path:'/en/pharma-medical-automation/',lang:'en'},
+  'da-plc-aendringsstyring':{path:'/viden/plc-aendringsstyring-gmp/',lang:'da'},'en-plc-change-control':{path:'/en/insights/plc-change-control-gmp/',lang:'en'},
+  'da-validering-plc-hmi':{path:'/viden/validering-plc-hmi-urs-fs-iq-oq/',lang:'da'},'en-plc-hmi-validation':{path:'/en/insights/plc-hmi-validation-documents/',lang:'en'},
   'en-home':{path:'/en/',lang:'en'},'en-plc-programming':{path:'/en/plc-programming/',lang:'en'},
   'en-hmi-scada':{path:'/en/hmi-scada/',lang:'en'},'en-plc-troubleshooting':{path:'/en/plc-troubleshooting/',lang:'en'},
   'en-insights':{path:'/en/insights/',lang:'en'},'en-prepare-plc-project':{path:'/en/insights/prepare-plc-project/',lang:'en'},
