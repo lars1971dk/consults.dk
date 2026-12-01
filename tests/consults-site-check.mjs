@@ -88,7 +88,7 @@ async function verifyForm(path,locale){
  )(MockFormData,transport,document,{clipboard},'info@consults.dk');
  // Default: owner receives enquiry, no customer copy.
  await functions.submitEnquiry(form);
- assert.equal(sent.url,'https://solidtecdk-statistics-service.vercel.app/api/contact',path+' shared SMTP API');
+ assert.equal(sent.url,'https://consults-contact-service.vercel.app/api/contact',path+' own contact API');
  assert.equal(sent.options.method,'POST');
  let payload=JSON.parse(sent.options.body);
  assert.equal(payload.lang,locale,path+' language route');
