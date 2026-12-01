@@ -38,7 +38,7 @@ Tallene er sidevisninger, ikke unikke personer. Land er et skøn fra Vercels hea
 ### Ekstra miljøvariabler til statistikken (kun i Vercel)
 | Navn | Krav |
 |---|---|
-| `BLOB_READ_WRITE_TOKEN` | **påkrævet** for statistik og login (opret en privat Blob-store i projektet) |
+| `BLOB_STORE_ID` eller `BLOB_READ_WRITE_TOKEN` | **påkrævet** for statistik og login (privat Blob-store forbundet til projektet) |
 | `DASHBOARD_ACCESS_KEY` | påkrævet, Sensitive: signeringsnøgle til login (mindst 12 tegn, gerne 48+) |
 | `CRON_SECRET` | påkrævet, Sensitive: beskytter det daglige oprydningsjob |
 | `DASHBOARD_ADMIN_EMAIL` | valgfri, standard `info@consults.dk` |
