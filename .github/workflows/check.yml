@@ -14,3 +14,6 @@ jobs:
         with:
           node-version: 22
       - run: node tests/consults-site-check.mjs
+      - run: npm i -g pnpm
+      - run: pnpm install --frozen-lockfile && node --test
+        working-directory: contact-service
