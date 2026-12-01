@@ -1,10 +1,18 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 
 export const SITES = { consults: 'consults.dk' };
-export const PAGES = { consults: [
-  'da-forside','da-plc-programmering','da-hmi-scada','da-plc-fejlfinding','da-viden','da-forbered-plc-opgave','da-wincc-alarmer','da-beckhoff-twincat',
-  'en-home','en-plc-programming','en-hmi-scada','en-plc-troubleshooting','en-insights','en-prepare-plc-project','en-wincc-alarm-review','en-beckhoff-twincat'
-] };
+// Godkendte offentlige sider (slug -> sti, sprog). Kun disse kan tælles.
+export const URLS = {
+  'da-forside':{path:'/',lang:'da'},'da-plc-programmering':{path:'/plc-programmering/',lang:'da'},
+  'da-hmi-scada':{path:'/hmi-scada/',lang:'da'},'da-plc-fejlfinding':{path:'/plc-fejlfinding/',lang:'da'},
+  'da-viden':{path:'/viden/',lang:'da'},'da-forbered-plc-opgave':{path:'/viden/forbered-plc-opgave/',lang:'da'},
+  'da-wincc-alarmer':{path:'/viden/wincc-alarmer/',lang:'da'},'da-beckhoff-twincat':{path:'/viden/beckhoff-twincat-softwareaendringer/',lang:'da'},
+  'en-home':{path:'/en/',lang:'en'},'en-plc-programming':{path:'/en/plc-programming/',lang:'en'},
+  'en-hmi-scada':{path:'/en/hmi-scada/',lang:'en'},'en-plc-troubleshooting':{path:'/en/plc-troubleshooting/',lang:'en'},
+  'en-insights':{path:'/en/insights/',lang:'en'},'en-prepare-plc-project':{path:'/en/insights/prepare-plc-project/',lang:'en'},
+  'en-wincc-alarm-review':{path:'/en/insights/wincc-alarm-review/',lang:'en'},'en-beckhoff-twincat':{path:'/en/insights/beckhoff-twincat-software-changes/',lang:'en'}
+};
+export const PAGES = { consults: Object.keys(URLS) };
 export const ORIGINS = new Set(['https://consults.dk', 'https://www.consults.dk']);
 export function validView(site, page) { return !!PAGES[site]?.includes(page); }
 export function optedOut(headers) { return headers.dnt === '1' || headers['sec-gpc'] === '1'; }
@@ -46,7 +54,8 @@ export function parseView(path) {
   if (!validView(site,page) || (country && !/^[A-Z]{2}$/.test(country))) return null;
   return {day,site,page,country:country || 'ZZ',device:device || 'unknown',legacy:!country};
 }
-export function aggregate(paths, days, now = new Date()) {
+export function contactDay(path) { const m=/^contacts\/(\d{4}-\d{2}-\d{2})\/[a-z0-9-]+\.json$/.exec(path); return m ? m[1] : null; }
+export function aggregate(paths, days, now = new Date(), contactPaths = []) {
   const range = dayRange(days, now);
   const previousRange = dayRange(days * 2, now).slice(0,days);
   const today = dayKey(now);
@@ -56,7 +65,8 @@ export function aggregate(paths, days, now = new Date()) {
   const sites = Object.entries(SITES).map(([id,name]) => {
     const daily = Object.fromEntries(range.map(day=>[day,0]));
     const previousDaily = Object.fromEntries(previousRange.map(day=>[day,0]));
-    const pages = Object.fromEntries(PAGES[id].map(page=>[page,0]));
+    const pages = {da:0,en:0};
+    const urls = Object.fromEntries(Object.keys(URLS).map(slug=>[slug,0]));
     const countries = {};
     const devices = {desktop:0,mobile:0,tablet:0,unknown:0};
     let legacyViews=0,firstCountryDay=null,firstRecordedDay=null;
@@ -68,17 +78,29 @@ export function aggregate(paths, days, now = new Date()) {
       if (previousDays.has(view.day)) previousDaily[view.day]++;
       if (!currentDays.has(view.day)) continue;
       daily[view.day]++;
-      pages[view.page]++;
+      pages[URLS[view.page].lang]++;
+      urls[view.page]++;
       countries[view.country]=(countries[view.country]||0)+1;
       devices[view.device]++;
       if (view.legacy) legacyViews++;
     }
+    const enqDaily = Object.fromEntries(range.map(day=>[day,0]));
+    let enqPrevious = 0;
+    for (const path of contactPaths) {
+      const day = contactDay(path);
+      if (!day || day > today || day < retentionStart) continue;
+      if (currentDays.has(day)) enqDaily[day]++;
+      else if (previousDays.has(day)) enqPrevious++;
+    }
+    const enqTotal = Object.values(enqDaily).reduce((a,b)=>a+b,0);
     const total = Object.values(daily).reduce((a,b)=>a+b,0);
     const previousTotal = Object.values(previousDaily).reduce((a,b)=>a+b,0);
     const complete = previousRange[0] >= retentionStart && !!firstRecordedDay && firstRecordedDay <= previousRange[0];
     return {id,name,total,today:daily[today],average:total/days,activeDays:Object.values(daily).filter(n=>n>0).length,
       daily:range.map(day=>({day,views:daily[day]})),pages:Object.entries(pages).map(([page,views])=>({page,views})),
       countries:Object.entries(countries).map(([code,views])=>({code,views})).sort((a,b)=>b.views-a.views||a.code.localeCompare(b.code)),
+      urls:Object.entries(urls).map(([slug,views])=>({slug,path:URLS[slug].path,views})).sort((a,b)=>b.views-a.views||a.path.localeCompare(b.path)),
+      enquiries:{total:enqTotal,previous:enqPrevious,daily:range.map(day=>({day,count:enqDaily[day]}))},
       devices:Object.entries(devices).map(([category,views])=>({category,views})),
       geography:{knownViews:total-(countries.ZZ||0),unknownViews:countries.ZZ||0,legacyViews,firstCountryDay},
       history:{firstRecordedDay},
