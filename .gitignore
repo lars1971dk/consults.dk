@@ -1,0 +1,11 @@
+# Ingen arkiver, backups eller lokale hemmeligheder i det offentlige repository
+*.zip
+*.7z
+*.rar
+.env
+.env.*
+*.pem
+*.key
+.vercel/
+node_modules/
+.DS_Store
