@@ -30,6 +30,17 @@ for(const path of pages){
  assert(!html.includes('assets/logo.png'),path+' obsolete glowing PNG reference');
  assert(locations.includes(url),path+' must appear in sitemap');
 }
+const pixelSlug = {'index.html':'da-forside','en/index.html':'en-home','plc-programmering/index.html':'da-plc-programmering','en/plc-programming/index.html':'en-plc-programming','hmi-scada/index.html':'da-hmi-scada','en/hmi-scada/index.html':'en-hmi-scada','plc-fejlfinding/index.html':'da-plc-fejlfinding','en/plc-troubleshooting/index.html':'en-plc-troubleshooting','viden/index.html':'da-viden','en/insights/index.html':'en-insights','viden/forbered-plc-opgave/index.html':'da-forbered-plc-opgave','en/insights/prepare-plc-project/index.html':'en-prepare-plc-project','viden/wincc-alarmer/index.html':'da-wincc-alarmer','en/insights/wincc-alarm-review/index.html':'en-wincc-alarm-review','viden/beckhoff-twincat-softwareaendringer/index.html':'da-beckhoff-twincat','en/insights/beckhoff-twincat-software-changes/index.html':'en-beckhoff-twincat'};
+for(const path of pages){
+ const html=read(path);
+ const pixels=[...html.matchAll(/https:\/\/consults-contact-service\.vercel\.app\/api\/view\?site=consults&amp;page=([a-z0-9-]+)/g)].map(m=>m[1]);
+ assert.deepEqual(pixels,[pixelSlug[path]],path+' must have exactly one own statistics pixel');
+ assert(!/solidtec/i.test(html),path+' must not reference SOLIDTEC');
+}
+const dashboardHtml=read('dashboard/index.html'),dashboardJs=read('dashboard/dashboard.js');
+assert(dashboardHtml.includes('noindex')&&dashboardHtml.includes('https://consults-contact-service.vercel.app'),'dashboard is private and uses consults API');
+assert(!/solidtec/i.test(dashboardHtml+dashboardJs),'dashboard must not reference SOLIDTEC');
+assert(!sitemap.includes('/dashboard'),'dashboard must not be in sitemap');
 assert(!existsSync('assets/option-a.css'),'Rejected split-layout stylesheet should not exist');
 const logo=read('assets/logo-clean.svg');
 assert(logo.includes('<svg')&&logo.includes('CONSULTS'),'SVG branding');
