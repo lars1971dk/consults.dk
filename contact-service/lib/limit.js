@@ -2,7 +2,7 @@ import {get,put} from '@vercel/blob';
 // Hourly counter (no personal data). Without a Blob store the limit is skipped;
 // the honeypot field and the payload size limit remain active.
 export async function reserveContact(now=Date.now()) {
- if(!process.env.BLOB_READ_WRITE_TOKEN)return true;
+ if(!process.env.BLOB_READ_WRITE_TOKEN&&!process.env.BLOB_STORE_ID)return true;
  const path='contact/limit/consults/'+new Date(now).toISOString().slice(0,13).replaceAll(':','-')+'.json';
  for(let attempt=0;attempt<4;attempt++){
   const result=await get(path,{access:'private',useCache:false});
