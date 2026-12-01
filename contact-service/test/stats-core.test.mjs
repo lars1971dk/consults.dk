@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { aggregate, validView, optedOut, dayRange, parseView, PAGES, SITES, ORIGINS } from '../lib/core.js';
+import { aggregate, validView, optedOut, dayRange, parseView, PAGES, SITES, ORIGINS, URLS } from '../lib/core.js';
 
 test('Kun consults.dk og godkendte sider accepteres', () => {
   assert.deepEqual(Object.keys(SITES), ['consults']);
   assert.equal(PAGES.consults.length, 16);
+  assert.equal(Object.keys(URLS).length, 16);
   assert.equal(validView('consults', 'da-forside'), true);
   assert.equal(validView('consults', 'en-home'), true);
   for (const [site, page] of [['solidtec', 'da'], ['solidtec', 'da-forside'], ['consults', 'da'], ['consults', 'email@example.dk'], ['consults', '../x'], ['other', 'en-home']]) {
@@ -32,7 +33,9 @@ test('Rapport tæller kun consults, korrekte datoer og lande/enheder', () => {
   assert.equal(site.today, 1);
   assert.deepEqual(site.countries.map(c => [c.code, c.views]), [['DK', 2], ['DE', 1]]);
   assert.equal(site.devices.find(d => d.category === 'mobile').views, 1);
-  assert.equal(site.pages.find(p => p.page === 'da-forside').views, 1);
+  assert.deepEqual(site.pages, [{ page: 'da', views: 2 }, { page: 'en', views: 1 }]);
+  assert.deepEqual(site.urls.slice(0, 3).map(u => [u.path, u.views]), [['/', 1], ['/en/', 1], ['/hmi-scada/', 1]]);
+  assert.equal(site.urls.length, 16);
   assert.equal(site.daily.length, 7);
   assert.equal(JSON.stringify(result).includes('solidtec'), false);
 });

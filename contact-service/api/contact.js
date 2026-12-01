@@ -1,10 +1,13 @@
 import {contactReady,sendContact} from '../lib/mail.js';
 import {reserveContact} from '../lib/limit.js';
+import {recordContact} from '../lib/storage.js';
+import {shouldExclude} from '../lib/ip-exclusions.js';
+import {readSettings} from '../lib/settings-store.js';
 
 export const ALLOWED_ORIGINS=new Set(['https://consults.dk','https://www.consults.dk']);
 const err=(res,status,message)=>res.status(status).json({ok:false,error:message});
 const clean=(value,max)=>typeof value==='string'&&value.length<=max?value.trim():null;
-export function createHandler({ready=contactReady,send=sendContact,reserve=reserveContact}={}){
+export function createHandler({ready=contactReady,send=sendContact,reserve=reserveContact,count=recordContact,exclude=shouldExclude,settings=readSettings}={}){
  return async (req,res)=>{
   res.setHeader('Cache-Control','no-store');
   res.setHeader('Vary','Origin');
@@ -36,6 +39,8 @@ export function createHandler({ready=contactReady,send=sendContact,reserve=reser
   try{
    if(!await reserve())return err(res,429,'Too many requests; try again later');
    const delivery=await send(payload);
+   // Kun statistik: påvirker aldrig en leveret henvendelse. Udelukkede (test-)IP'er tælles ikke.
+   try{if(!await exclude(req,settings))await count();}catch{}
    return res.status(200).json({ok:true,copyRequested:payload.copyToSender,copySent:delivery?.copySent===true});
   }catch(error){
    console.error('Contact submission failed',{name:error?.name||'Error',code:error?.code||'unknown',responseCode:error?.responseCode||null});
