@@ -6,15 +6,14 @@ export const URLS = {
   'da-forside':{path:'/',lang:'da'},'da-plc-programmering':{path:'/plc-programmering/',lang:'da'},
   'da-hmi-scada':{path:'/hmi-scada/',lang:'da'},'da-plc-fejlfinding':{path:'/plc-fejlfinding/',lang:'da'},
   'da-viden':{path:'/viden/',lang:'da'},'da-forbered-plc-opgave':{path:'/viden/forbered-plc-opgave/',lang:'da'},
-  'da-wincc-alarmer':{path:'/viden/wincc-alarmer/',lang:'da'},'da-beckhoff-twincat':{path:'/viden/beckhoff-twincat-softwareaendringer/',lang:'da'},
   'da-pharma-medico':{path:'/pharma-medico-automation/',lang:'da'},'en-pharma-medical':{path:'/en/pharma-medical-automation/',lang:'en'},
-  'da-plc-aendringsstyring':{path:'/viden/plc-aendringsstyring-gmp/',lang:'da'},'en-plc-change-control':{path:'/en/insights/plc-change-control-gmp/',lang:'en'},
-  'da-validering-plc-hmi':{path:'/viden/validering-plc-hmi-urs-fs-iq-oq/',lang:'da'},'en-plc-hmi-validation':{path:'/en/insights/plc-hmi-validation-documents/',lang:'en'},
-  'da-plc-dokumentation':{path:'/viden/plc-dokumentation/',lang:'da'},'en-plc-documentation':{path:'/en/insights/plc-documentation-handover/',lang:'en'},
   'en-home':{path:'/en/',lang:'en'},'en-plc-programming':{path:'/en/plc-programming/',lang:'en'},
   'en-hmi-scada':{path:'/en/hmi-scada/',lang:'en'},'en-plc-troubleshooting':{path:'/en/plc-troubleshooting/',lang:'en'},
   'en-insights':{path:'/en/insights/',lang:'en'},'en-prepare-plc-project':{path:'/en/insights/prepare-plc-project/',lang:'en'},
-  'en-wincc-alarm-review':{path:'/en/insights/wincc-alarm-review/',lang:'en'},'en-beckhoff-twincat':{path:'/en/insights/beckhoff-twincat-software-changes/',lang:'en'}
+  'da-hvorfor-freelance':{path:'/viden/hvorfor-freelance-plc-konsulent/',lang:'da'},'en-why-freelance':{path:'/en/insights/why-hire-a-freelance-plc-engineer/',lang:'en'},
+  'da-samarbejde-consults':{path:'/viden/samarbejde-med-consults/',lang:'da'},'en-working-with-consults':{path:'/en/insights/working-with-consults/',lang:'en'},
+  'da-saadan-forloeber':{path:'/viden/saadan-forloeber-samarbejdet/',lang:'da'},'en-how-we-work':{path:'/en/insights/how-we-work-together/',lang:'en'},
+  'da-ekstra-kapacitet':{path:'/viden/ekstra-kapacitet-automation/',lang:'da'},'en-extra-capacity':{path:'/en/insights/extra-automation-capacity/',lang:'en'}
 };
 export const PAGES = { consults: Object.keys(URLS) };
 export const ORIGINS = new Set(['https://consults.dk', 'https://www.consults.dk']);
