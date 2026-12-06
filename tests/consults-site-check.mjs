@@ -12,17 +12,24 @@ const pages = [
  'plc-fejlfinding/index.html','en/plc-troubleshooting/index.html',
  'viden/index.html','en/insights/index.html',
  'viden/forbered-plc-opgave/index.html','en/insights/prepare-plc-project/index.html',
- 'viden/wincc-alarmer/index.html','en/insights/wincc-alarm-review/index.html',
- 'viden/beckhoff-twincat-softwareaendringer/index.html','en/insights/beckhoff-twincat-software-changes/index.html',
  'pharma-medico-automation/index.html','en/pharma-medical-automation/index.html',
- 'viden/plc-aendringsstyring-gmp/index.html','en/insights/plc-change-control-gmp/index.html',
- 'viden/validering-plc-hmi-urs-fs-iq-oq/index.html','en/insights/plc-hmi-validation-documents/index.html',
- 'viden/plc-dokumentation/index.html','en/insights/plc-documentation-handover/index.html'
+ 'viden/hvorfor-freelance-plc-konsulent/index.html','en/insights/why-hire-a-freelance-plc-engineer/index.html',
+ 'viden/samarbejde-med-consults/index.html','en/insights/working-with-consults/index.html',
+ 'viden/saadan-forloeber-samarbejdet/index.html','en/insights/how-we-work-together/index.html',
+ 'viden/ekstra-kapacitet-automation/index.html','en/insights/extra-automation-capacity/index.html'
 ];
+// Fjernede tekniske artikler: kun videresendelse, ikke indekseret, ikke i sitemap.
+const redirects = {
+ 'viden/wincc-alarmer/index.html':'/hmi-scada/','en/insights/wincc-alarm-review/index.html':'/en/hmi-scada/',
+ 'viden/beckhoff-twincat-softwareaendringer/index.html':'/plc-programmering/','en/insights/beckhoff-twincat-software-changes/index.html':'/en/plc-programming/',
+ 'viden/plc-aendringsstyring-gmp/index.html':'/pharma-medico-automation/','en/insights/plc-change-control-gmp/index.html':'/en/pharma-medical-automation/',
+ 'viden/validering-plc-hmi-urs-fs-iq-oq/index.html':'/pharma-medico-automation/','en/insights/plc-hmi-validation-documents/index.html':'/en/pharma-medical-automation/',
+ 'viden/plc-dokumentation/index.html':'/viden/saadan-forloeber-samarbejdet/','en/insights/plc-documentation-handover/index.html':'/en/insights/how-we-work-together/'
+};
 const sitemap = read('sitemap.xml');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-assert.equal(locations.length,24,'Sitemap must contain 24 URLs');
-assert.equal(new Set(locations).size,24,'Sitemap URLs must be unique');
+assert.equal(locations.length,22,'Sitemap must contain 22 URLs');
+assert.equal(new Set(locations).size,22,'Sitemap URLs must be unique');
 const expectedUrl = path=>'https://consults.dk/'+path.replace(/index\.html$/,'');
 for(const path of pages){
  const html=read(path),url=expectedUrl(path);
@@ -34,7 +41,23 @@ for(const path of pages){
  assert(!html.includes('assets/logo.png'),path+' obsolete glowing PNG reference');
  assert(locations.includes(url),path+' must appear in sitemap');
 }
-const pixelSlug = {'index.html':'da-forside','en/index.html':'en-home','plc-programmering/index.html':'da-plc-programmering','en/plc-programming/index.html':'en-plc-programming','hmi-scada/index.html':'da-hmi-scada','en/hmi-scada/index.html':'en-hmi-scada','plc-fejlfinding/index.html':'da-plc-fejlfinding','en/plc-troubleshooting/index.html':'en-plc-troubleshooting','viden/index.html':'da-viden','en/insights/index.html':'en-insights','viden/forbered-plc-opgave/index.html':'da-forbered-plc-opgave','en/insights/prepare-plc-project/index.html':'en-prepare-plc-project','viden/wincc-alarmer/index.html':'da-wincc-alarmer','en/insights/wincc-alarm-review/index.html':'en-wincc-alarm-review','viden/beckhoff-twincat-softwareaendringer/index.html':'da-beckhoff-twincat','en/insights/beckhoff-twincat-software-changes/index.html':'en-beckhoff-twincat','pharma-medico-automation/index.html':'da-pharma-medico','en/pharma-medical-automation/index.html':'en-pharma-medical','viden/plc-aendringsstyring-gmp/index.html':'da-plc-aendringsstyring','en/insights/plc-change-control-gmp/index.html':'en-plc-change-control','viden/validering-plc-hmi-urs-fs-iq-oq/index.html':'da-validering-plc-hmi','en/insights/plc-hmi-validation-documents/index.html':'en-plc-hmi-validation','viden/plc-dokumentation/index.html':'da-plc-dokumentation','en/insights/plc-documentation-handover/index.html':'en-plc-documentation'};
+const pixelSlug = {'index.html':'da-forside','en/index.html':'en-home','plc-programmering/index.html':'da-plc-programmering','en/plc-programming/index.html':'en-plc-programming','hmi-scada/index.html':'da-hmi-scada','en/hmi-scada/index.html':'en-hmi-scada','plc-fejlfinding/index.html':'da-plc-fejlfinding','en/plc-troubleshooting/index.html':'en-plc-troubleshooting','viden/index.html':'da-viden','en/insights/index.html':'en-insights','viden/forbered-plc-opgave/index.html':'da-forbered-plc-opgave','en/insights/prepare-plc-project/index.html':'en-prepare-plc-project','pharma-medico-automation/index.html':'da-pharma-medico','en/pharma-medical-automation/index.html':'en-pharma-medical','viden/hvorfor-freelance-plc-konsulent/index.html':'da-hvorfor-freelance','en/insights/why-hire-a-freelance-plc-engineer/index.html':'en-why-freelance','viden/samarbejde-med-consults/index.html':'da-samarbejde-consults','en/insights/working-with-consults/index.html':'en-working-with-consults','viden/saadan-forloeber-samarbejdet/index.html':'da-saadan-forloeber','en/insights/how-we-work-together/index.html':'en-how-we-work','viden/ekstra-kapacitet-automation/index.html':'da-ekstra-kapacitet','en/insights/extra-automation-capacity/index.html':'en-extra-capacity'};
+for(const [path,target] of Object.entries(redirects)){
+ const html=read(path),url=expectedUrl(path);
+ assert(html.includes('noindex'),path+' redirect must be noindex');
+ assert(html.includes('url='+target+'"'),path+' must redirect to '+target);
+ assert(existsSync(target.slice(1)+'index.html'),path+' redirect target exists');
+ assert(!locations.includes(url),path+' must not be in sitemap');
+}
+// Interne links må kun pege på sider, der findes.
+for(const path of pages){
+ for(const m of read(path).matchAll(/href="(\/[^"#?]*)/g)){
+  const href=m[1];
+  if(!href.endsWith('/')) continue;
+  assert(existsSync('.'+href+'index.html'),path+' links to missing page '+href);
+  assert(!(href.slice(1)+'index.html' in redirects),path+' links to removed article '+href);
+ }
+}
 for(const path of pages){
  const html=read(path);
  const pixels=[...html.matchAll(/https:\/\/consults-contact-service\.vercel\.app\/api\/view\?site=consults&amp;page=([a-z0-9-]+)/g)].map(m=>m[1]);
@@ -136,4 +159,4 @@ async function verifyForm(path,locale){
 }
 await verifyForm('index.html','da');
 await verifyForm('en/index.html','en');
-console.log('CONSULTS checks passed: 14 pages, original layout, crisp logo, bilingual optional copy and error recovery.');
+console.log('CONSULTS checks passed: '+pages.length+' pages, '+Object.keys(redirects).length+' redirects, original layout, crisp logo, bilingual optional copy and error recovery.');
