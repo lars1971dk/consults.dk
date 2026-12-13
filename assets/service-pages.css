@@ -61,7 +61,8 @@
 .site-header .nav-main ul{gap:26px}
 .site-header .brand{flex:0 0 auto;min-width:max-content}
 .site-header .logo,.site-header.scrolled .logo{height:50px;width:auto;object-fit:contain;flex:0 0 auto;min-width:0}
-@media(min-width:1081px) and (max-width:1287px){.site-header .nav-phone{display:none}}
+@media(min-width:1081px) and (max-width:1440px){.site-header .nav-phone{display:none}}
+@media(min-width:1081px) and (max-width:1200px){.site-header .nav-main ul{gap:18px}.site-header .nav-actions{gap:14px}.site-header .nav{gap:16px}}
 @media(max-width:1080px){.site-header .logo,.site-header.scrolled .logo{height:52px}}
 @media(max-width:560px){
  .site-header .wrap{padding:0 18px}
