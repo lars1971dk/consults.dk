@@ -15,10 +15,22 @@ export const URLS = {
   'da-saadan-forloeber':{path:'/viden/saadan-forloeber-samarbejdet/',lang:'da'},'en-how-we-work':{path:'/en/insights/how-we-work-together/',lang:'en'},
   'da-ekstra-kapacitet':{path:'/viden/ekstra-kapacitet-automation/',lang:'da'},'en-extra-capacity':{path:'/en/insights/extra-automation-capacity/',lang:'en'},
   'da-softwareudvikling':{path:'/softwareudvikling/',lang:'da'},'en-software-development':{path:'/en/software-development/',lang:'en'},
-  'da-software-manuelt-arbejde':{path:'/viden/software-der-fjerner-manuelt-arbejde/',lang:'da'},'en-software-manual-work':{path:'/en/insights/software-that-removes-manual-work/',lang:'en'}
+  'da-software-manuelt-arbejde':{path:'/viden/software-der-fjerner-manuelt-arbejde/',lang:'da'},'en-software-manual-work':{path:'/en/insights/software-that-removes-manual-work/',lang:'en'},
+  'en-beckhoff-twincat-software-changes':{path:'/en/insights/beckhoff-twincat-software-changes/',lang:'en'},
+  'en-plc-change-control-gmp':{path:'/en/insights/plc-change-control-gmp/',lang:'en'},
+  'en-plc-documentation-handover':{path:'/en/insights/plc-documentation-handover/',lang:'en'},
+  'en-plc-hmi-validation-documents':{path:'/en/insights/plc-hmi-validation-documents/',lang:'en'},
+  'en-wincc-alarm-review':{path:'/en/insights/wincc-alarm-review/',lang:'en'},
+  'da-beckhoff-twincat-softwareaendringer':{path:'/viden/beckhoff-twincat-softwareaendringer/',lang:'da'},
+  'da-plc-aendringsstyring-gmp':{path:'/viden/plc-aendringsstyring-gmp/',lang:'da'},
+  'da-plc-dokumentation':{path:'/viden/plc-dokumentation/',lang:'da'},
+  'da-validering-plc-hmi-urs-fs-iq-oq':{path:'/viden/validering-plc-hmi-urs-fs-iq-oq/',lang:'da'},
+  'da-wincc-alarmer':{path:'/viden/wincc-alarmer/',lang:'da'}
 };
 export const PAGES = { consults: Object.keys(URLS) };
 export const ORIGINS = new Set(['https://consults.dk', 'https://www.consults.dk']);
+export const SOURCES = ['search','direct','linkedin','internal','other'];
+export function validSource(s) { return typeof s === 'string' && SOURCES.includes(s); }
 export function validView(site, page) { return !!PAGES[site]?.includes(page); }
 export function optedOut(headers) { return headers.dnt === '1' || headers['sec-gpc'] === '1'; }
 export function bot(headers) { return /bot|crawler|spider|headless|preview|facebookexternalhit/i.test(headers['user-agent'] || ''); }
@@ -53,11 +65,11 @@ export function deviceCategory(headers) {
   return 'unknown';
 }
 export function parseView(path) {
-  const match = /^views\/(\d{4}-\d{2}-\d{2})\/(consults)\/([a-z0-9-]+)\/(?:(\w{2})\/(desktop|mobile|tablet|unknown)\/)?[a-z0-9-]+\.json$/.exec(path);
+  const match = /^views\/(\d{4}-\d{2}-\d{2})\/(consults)\/([a-z0-9-]+)\/(?:(\w{2})\/(desktop|mobile|tablet|unknown)\/(?:s-([a-z]+)\/)?)?[a-z0-9-]+\.json$/.exec(path);
   if (!match) return null;
-  const [,day,site,page,country,device] = match;
+  const [,day,site,page,country,device,srcPart] = match;
   if (!validView(site,page) || (country && !/^[A-Z]{2}$/.test(country))) return null;
-  return {day,site,page,country:country || 'ZZ',device:device || 'unknown',legacy:!country};
+  return {day,site,page,country:country || 'ZZ',device:device || 'unknown',source:validSource(srcPart)?srcPart:'unknown',legacy:!country};
 }
 export function contactDay(path) { const m=/^contacts\/(\d{4}-\d{2}-\d{2})\/[a-z0-9-]+\.json$/.exec(path); return m ? m[1] : null; }
 export function aggregate(paths, days, now = new Date(), contactPaths = []) {
@@ -74,6 +86,7 @@ export function aggregate(paths, days, now = new Date(), contactPaths = []) {
     const urls = Object.fromEntries(Object.keys(URLS).map(slug=>[slug,0]));
     const countries = {};
     const devices = {desktop:0,mobile:0,tablet:0,unknown:0};
+    const sources = {search:0,direct:0,linkedin:0,internal:0,other:0,unknown:0};
     let legacyViews=0,firstCountryDay=null,firstRecordedDay=null;
     for (const path of paths) {
       const view = parseView(path);
@@ -87,6 +100,7 @@ export function aggregate(paths, days, now = new Date(), contactPaths = []) {
       urls[view.page]++;
       countries[view.country]=(countries[view.country]||0)+1;
       devices[view.device]++;
+      sources[view.source]++;
       if (view.legacy) legacyViews++;
     }
     const enqDaily = Object.fromEntries(range.map(day=>[day,0]));
@@ -107,6 +121,7 @@ export function aggregate(paths, days, now = new Date(), contactPaths = []) {
       urls:Object.entries(urls).map(([slug,views])=>({slug,path:URLS[slug].path,views})).sort((a,b)=>b.views-a.views||a.path.localeCompare(b.path)),
       enquiries:{total:enqTotal,previous:enqPrevious,daily:range.map(day=>({day,count:enqDaily[day]}))},
       devices:Object.entries(devices).map(([category,views])=>({category,views})),
+      sources:Object.entries(sources).map(([source,views])=>({source,views})),
       geography:{knownViews:total-(countries.ZZ||0),unknownViews:countries.ZZ||0,legacyViews,firstCountryDay},
       history:{firstRecordedDay},
       comparison:{total:previousTotal,complete,changePercent:complete && previousTotal>0 ? (total-previousTotal)/previousTotal*100 : null,
