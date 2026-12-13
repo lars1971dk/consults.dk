@@ -1,4 +1,4 @@
-import { validView, optedOut, bot, countryCategory, deviceCategory } from '../lib/core.js';
+import { validView, validSource, optedOut, bot, countryCategory, deviceCategory } from '../lib/core.js';
 import { record } from '../lib/storage.js';
 import { shouldExclude } from '../lib/ip-exclusions.js';
 import { readSettings } from '../lib/settings-store.js';
@@ -11,11 +11,12 @@ export function createHandler({write=record,settings=readSettings,exclude=should
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Access-Control-Expose-Headers','X-Consults-Statistics');
   if(req.method !== 'GET') return res.status(405).end();
-  const {site,page}=req.query;
+  const {site,page,src}=req.query;
+  const source=validSource(src)?src:null;
   if(validView(site,page) && !optedOut(req.headers) && !bot(req.headers)) {
     try {
       if(await exclude(req,settings)){res.setHeader('X-Consults-Statistics','excluded');}
-      else {await write(site,page,countryCategory(req.headers),deviceCategory(req.headers));res.setHeader('X-Consults-Statistics','counted');}
+      else {await write(site,page,countryCategory(req.headers),deviceCategory(req.headers),source);res.setHeader('X-Consults-Statistics','counted');}
     }catch{res.setHeader('X-Consults-Statistics','unavailable');}
 
   }

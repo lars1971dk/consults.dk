@@ -50,3 +50,16 @@ test('Fejl i statistikken ændrer aldrig svaret til en leveret henvendelse', asy
   const r = res(); await handler(request(), r);
   assert.equal(r.code, 200); assert.equal(r.body.ok, true);
 });
+
+import {parseView as pv2,aggregate as ag2} from '../lib/core.js';
+import t2 from 'node:test';
+import a2 from 'node:assert/strict';
+t2('trafikkilde læses og aggregeres',()=>{
+ const base='views/2026-10-13/consults/da-forside/DK/desktop/';
+ a2.equal(pv2(base+'s-search/a.json').source,'search');
+ a2.equal(pv2(base+'a.json').source,'unknown');
+ a2.equal(pv2(base+'s-evil/a.json').source,'unknown');
+ const r=ag2([base+'s-search/a.json',base+'s-linkedin/b.json',base+'c.json'],7,new Date('2026-10-13T12:00:00Z'));
+ const s=Object.fromEntries(r.sites[0].sources.map(x=>[x.source,x.views]));
+ a2.deepEqual([s.search,s.linkedin,s.unknown],[1,1,1]);
+});

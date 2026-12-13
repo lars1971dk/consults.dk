@@ -26,12 +26,12 @@ cd contact-service && pnpm install && node --test
 ## Besøgsstatistik og dashboard
 Samme opbygning som SOLIDTEC-dashboardet, men helt adskilt (egen kode, egen Blob-store, ingen delte nøgler).
 
-- `GET /api/view?site=consults&page=<side>` – tællebillede på de 16 offentlige sider. Kun godkendte sidenavne tælles (se `lib/core.js`). Ingen cookies, ingen IP, referrer, fuld URL eller besøgs-id gemmes. DNT/GPC og kendte bots tælles ikke.
+- `GET /api/view?site=consults&page=<side>` – tællebillede på de 36 offentlige sider. Kun godkendte sidenavne tælles (se `lib/core.js`). Ingen cookies, ingen IP, referrer, fuld URL eller besøgs-id gemmes. DNT/GPC og kendte bots tælles ikke.
 - `GET /api/report?days=7|30|90` – rapport, kun fra consults.dk og kun med login-session.
 - `POST /api/login` – engangslink på mail til `info@consults.dk` (gælder 15 min., højst 2 pr. time), session i 1 time.
 - `GET/PUT /api/settings` – IP-adresser, der ikke skal tælles (fx egne testbesøg).
 - Henvendelser: når kontaktformularen er leveret, tælles én henvendelse (kun dato – intet navn, ingen mail, besked eller IP). Egne udelukkede IP'er og fejlede leverancer tælles ikke. Dashboardet viser antal og andel af sidevisninger.
-- Dashboardet viser: sidevisninger, i dag, gennemsnit, henvendelser, tidsserie med sammenligning, mest sete sider (med sti), sprog, lande, enheder og CSV-eksport.
+- Dashboardet viser: sidevisninger, i dag, gennemsnit, henvendelser, tidsserie med sammenligning, trafikkilder (søgemaskiner, direkte, LinkedIn m.fl. – uden referrer-URL), mest sete sider (med sti), sprog, lande, enheder og CSV-eksport.
 - `GET /api/cleanup` – dagligt cron-job (kl. 04:00 UTC): sletter visninger og henvendelsestællinger ældre end 90 dage samt gamle login-linker og rate-limit-filer.
 - Dashboardet ligger på `https://consults.dk/dashboard/` (`dashboard/`), er `noindex` og ikke i sitemap.
 
