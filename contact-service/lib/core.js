@@ -13,7 +13,8 @@ export const URLS = {
   'da-hvorfor-freelance':{path:'/viden/hvorfor-freelance-plc-konsulent/',lang:'da'},'en-why-freelance':{path:'/en/insights/why-hire-a-freelance-plc-engineer/',lang:'en'},
   'da-samarbejde-consults':{path:'/viden/samarbejde-med-consults/',lang:'da'},'en-working-with-consults':{path:'/en/insights/working-with-consults/',lang:'en'},
   'da-saadan-forloeber':{path:'/viden/saadan-forloeber-samarbejdet/',lang:'da'},'en-how-we-work':{path:'/en/insights/how-we-work-together/',lang:'en'},
-  'da-ekstra-kapacitet':{path:'/viden/ekstra-kapacitet-automation/',lang:'da'},'en-extra-capacity':{path:'/en/insights/extra-automation-capacity/',lang:'en'}
+  'da-ekstra-kapacitet':{path:'/viden/ekstra-kapacitet-automation/',lang:'da'},'en-extra-capacity':{path:'/en/insights/extra-automation-capacity/',lang:'en'},
+  'da-softwareudvikling':{path:'/softwareudvikling/',lang:'da'},'en-software-development':{path:'/en/software-development/',lang:'en'}
 };
 export const PAGES = { consults: Object.keys(URLS) };
 export const ORIGINS = new Set(['https://consults.dk', 'https://www.consults.dk']);
