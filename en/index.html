@@ -377,8 +377,9 @@ section{padding:68px 0}
 form{display:grid;gap:15px}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 label{font-size:13.5px;font-weight:600;color:#DDE5F5;display:block;margin-bottom:6px}
-input,textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid #35476F;border-radius:7px;padding:12px 14px;color:#fff;font-family:inherit;font-size:15px}
-input:focus,textarea:focus{outline:none;border-color:var(--amber)}
+input,textarea,select{width:100%;background:rgba(255,255,255,.05);border:1px solid #35476F;border-radius:7px;padding:12px 14px;color:#fff;font-family:inherit;font-size:15px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--amber)}
+select option{color:#0B1328;background:#fff}
 textarea{min-height:135px;resize:vertical}
 .form-note{font-size:13px;color:var(--petrol-light)}
 form .btn-light{border:none;cursor:pointer;font-family:inherit;justify-self:start}
@@ -1218,9 +1219,15 @@ header .wrap{max-width:1240px}
             <button type="button" class="topic" data-starter="We need a robot programmed or integrated into [cell/line]. The robot is [brand], and it needs to ...">Robot programming</button>
             <button type="button" class="topic" data-starter="We have an existing plant [age/control type] that needs to be rebuilt or extended with ...">Plant modification</button>
             <button type="button" class="topic" data-starter="We are experiencing [faults or stops] on [plant/line]. It typically happens when ...">Troubleshooting &amp; support</button>
+            <button type="button" class="topic" data-starter="We currently move [orders/drawings/files] manually between [system] and [machine]. We want this to happen automatically so that ...">Production software</button>
+            <button type="button" class="topic" data-starter="We need a PLC or HMI developer for the period [from–to] on the project [type/plant]. The task is ...">Extra capacity</button>
           </div>
           <input type="hidden" id="emne" name="emne" value="">
           <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Website <input name="website" type="text" autocomplete="off" tabindex="-1"></label></div>
+        </div>
+        <div>
+          <label for="tid">When does the task need to be done? (optional)</label>
+          <select id="tid" name="tid"><option value="">Choose a timeframe</option><option>Urgent – the plant is down</option><option>Within a month</option><option>Within 1–3 months</option><option>Later – we are planning</option></select>
         </div>
         <div>
           <label for="besked">Describe the task *</label>
@@ -1339,6 +1346,7 @@ function getEnquiry(f) {
   'Email: ' + String(d.get('email') || '').trim(),
   'Phone: ' + (String(d.get('tlf') || '').trim() || 'not provided'),
   'Topic: ' + (topic || 'Not specified'),
+  'Timeframe: ' + (String(d.get('tid') || '').trim() || 'Not specified'),
   '', String(d.get('besked') || '').trim()
  ].join('\n');
  return {subject,body};
@@ -1365,6 +1373,7 @@ async function submitEnquiry(f) {
    email: String(d.get('email')||'').trim(),
    tlf: String(d.get('tlf')||'').trim(),
    emne: String(d.get('emne')||'').trim(),
+   tid: String(d.get('tid')||'').trim(),
    besked: String(d.get('besked')||'').trim(),
    website: String(d.get('website')||'').trim(),
    lang: 'en',

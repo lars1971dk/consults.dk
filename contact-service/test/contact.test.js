@@ -49,3 +49,13 @@ test('sendContact sends owner mail first, then optional copy; copy failure is no
   assert.deepEqual(calls,['info@consults.dk']);
  }finally{process.env=old}
 });
+test('optional timeframe is passed on, shown in the email and protected against header injection',async()=>{
+ let seen;let r=res();await h({send:async p=>{seen=p;return {copySent:false}}})(req({},{...base,tid:'Akut – anlægget står stille'}),r);
+ assert.equal(r.code,200);assert.equal(seen.tid,'Akut – anlægget står stille');
+ const msg=makeContactMessage(seen,{SMTP_FROM:'a@b.test',CONTACT_TO:'info@consults.dk'});
+ assert.match(msg.text,/Tidshorisont: Akut – anlægget står stille/);assert.match(msg.html,/Tidshorisont/);
+ r=res();await h({send:async p=>{seen=p;return {copySent:false}}})(req(),r);
+ assert.equal(r.code,200);assert.match(makeContactMessage(seen,{SMTP_FROM:'a@b.test',CONTACT_TO:'info@consults.dk'}).text,/Tidshorisont: Ikke oplyst/);
+ r=res();await h()(req({},{...base,tid:'snart\r\nBcc: x@y.z'}),r);assert.equal(r.code,400);
+ r=res();await h()(req({},{...base,tid:'x'.repeat(61)}),r);assert.equal(r.code,400);
+});

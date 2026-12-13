@@ -28,13 +28,13 @@ export function createHandler({ready=contactReady,send=sendContact,reserve=reser
   if(data.website)return res.status(200).json({ok:true});
   const payload={
    firma:clean(data.firma,120),navn:clean(data.navn,120),email:clean(data.email,254),
-   tlf:clean(data.tlf||'',60),emne:clean(data.emne||'',100),besked:clean(data.besked,2500),
+   tlf:clean(data.tlf||'',60),emne:clean(data.emne||'',100),tid:clean(data.tid||'',60),besked:clean(data.besked,2500),
    lang:data.lang==='en'?'en':'da',site:'consults',copyToSender:data.copyToSender===true
   };
   const safe=v=>typeof v==='string'&&!/[\r\n]/.test(v);
   if(!payload.firma||!payload.navn||!payload.besked||payload.besked.length<10||!payload.email||
      !(/^[^\s@]+@[^\s@]+\.[^\s@]+$/).test(payload.email)||!safe(payload.email)||!safe(payload.navn)||
-     !safe(payload.emne)||!safe(payload.firma)||payload.emne===null||payload.tlf===null)return err(res,400,'Check the required fields');
+     !safe(payload.emne)||!safe(payload.firma)||!safe(payload.tid)||payload.emne===null||payload.tlf===null||payload.tid===null)return err(res,400,'Check the required fields');
   if(!ready())return err(res,503,'Contact form not configured');
   try{
    if(!await reserve())return err(res,429,'Too many requests; try again later');
