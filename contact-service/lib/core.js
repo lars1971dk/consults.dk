@@ -14,7 +14,8 @@ export const URLS = {
   'da-samarbejde-consults':{path:'/viden/samarbejde-med-consults/',lang:'da'},'en-working-with-consults':{path:'/en/insights/working-with-consults/',lang:'en'},
   'da-saadan-forloeber':{path:'/viden/saadan-forloeber-samarbejdet/',lang:'da'},'en-how-we-work':{path:'/en/insights/how-we-work-together/',lang:'en'},
   'da-ekstra-kapacitet':{path:'/viden/ekstra-kapacitet-automation/',lang:'da'},'en-extra-capacity':{path:'/en/insights/extra-automation-capacity/',lang:'en'},
-  'da-softwareudvikling':{path:'/softwareudvikling/',lang:'da'},'en-software-development':{path:'/en/software-development/',lang:'en'}
+  'da-softwareudvikling':{path:'/softwareudvikling/',lang:'da'},'en-software-development':{path:'/en/software-development/',lang:'en'},
+  'da-software-manuelt-arbejde':{path:'/viden/software-der-fjerner-manuelt-arbejde/',lang:'da'},'en-software-manual-work':{path:'/en/insights/software-that-removes-manual-work/',lang:'en'}
 };
 export const PAGES = { consults: Object.keys(URLS) };
 export const ORIGINS = new Set(['https://consults.dk', 'https://www.consults.dk']);
