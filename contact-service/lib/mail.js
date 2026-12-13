@@ -21,14 +21,14 @@ const newlineHtml=value=>escapeHtml(value).replace(/\r\n|\r|\n/g,'<br>');
 
 function contactLabels(lang='da') {
  return lang==='en'?{
-  company:'Company',name:'Contact',email:'Email',phone:'Phone',topic:'Assistance',message:'Project description',
+  company:'Company',name:'Contact',email:'Email',phone:'Phone',topic:'Assistance',timeframe:'Timeframe',message:'Project description',
   empty:'Not specified',enquiry:'New website enquiry',copyTitle:'Your enquiry to CONSULTS',
   copyLead:'This is a copy of the enquiry you sent to CONSULTS.',
   copyFoot:'If you need to add something, reply to this email.',
   ownerFoot:'Submitted through the contact form on consults.dk. Reply to this email to reach the visitor.',
   web:'CONSULTS · Freelance PLC & HMI engineering'
  }:{
-  company:'Virksomhed',name:'Kontaktperson',email:'E-mail',phone:'Telefon',topic:'Assistance',message:'Opgavebeskrivelse',
+  company:'Virksomhed',name:'Kontaktperson',email:'E-mail',phone:'Telefon',topic:'Assistance',timeframe:'Tidshorisont',message:'Opgavebeskrivelse',
   empty:'Ikke oplyst',enquiry:'Ny henvendelse fra hjemmesiden',copyTitle:'Din forespørgsel til CONSULTS',
   copyLead:'Her er en kopi af den forespørgsel, du har sendt til CONSULTS.',
   copyFoot:'Hvis du vil tilføje noget, kan du svare direkte på denne e-mail.',
@@ -43,7 +43,8 @@ function structuredFields(payload,lang='da') {
   [t.name,payload.navn],
   [t.email,payload.email],
   [t.phone,payload.tlf||t.empty],
-  [t.topic,payload.emne||t.empty]
+  [t.topic,payload.emne||t.empty],
+  [t.timeframe,payload.tid||t.empty]
  ];
 }
 export function contactEmailHtml(payload,{customer=false}={}){
